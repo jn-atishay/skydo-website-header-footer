@@ -103,8 +103,8 @@ const inst=['Instant Settlement','Get eligible payments in your bank faster'],li
 const menus={
 1:{Products:[
  ['Receive payments in India',[['International Accounts','Local account details for your clients abroad'],['Instant Settlements',inst[1]],link]],
- ['Manage payments and compliance',[inv,['EDF Generation','Turn invoices into a form ready for your bank'],['Instant FIRA','Free proof of every payment you receive'],['eBRC','Create eBRCs from your Skydo payments']]],
- ['Pay from US to Anywhere',[us,['US Payouts to other countries','Pay contractors around the world',F]]]],
+ ['Pay from US to Anywhere',[us,['US Payouts to other countries','Pay contractors around the world',F]]],
+ ['Manage payments and compliance',[inv,['EDF Generation','Turn invoices into a form ready for your bank'],['Instant FIRA','Free proof of every payment you receive'],['eBRC','Create eBRCs from your Skydo payments']]]],
 Solutions:[
  ['By business type',['Freelancers','Agencies','IT and SaaS Companies','Goods Exporters','Enterprise','Other businesses']],
  ['By platform',['Amazon','Alibaba','Upwork','Deel','Other platforms']],
@@ -137,7 +137,7 @@ const I={'Case Studies':'case','Skydo Reviews':'star',Blogs:'book',Webinars:'vid
 const T={Amazon:'A',Alibaba:'Al',Upwork:'U',Deel:'D',Etsy:'E',USA:'$',UK:'£',UAE:'AED',Canada:'C$',Australia:'A$',Singapore:'S$',Euro:'€'};
 const tile=n=>I[n]?`<span class="t" aria-hidden="true"><svg viewBox="0 0 24 24">${P[I[n]]}</svg></span>`:T[n]?`<span class="t" aria-hidden="true"${T[n].length>2?' style="font-size:13px"':''}>${T[n]}</span>`:'';
 const item=x=>{const [n,d,f]=Array.isArray(x)?x:[x];return `<a href="#">${tile(n)}<span><b>${n}${f?'<span class="tag">Future</span>':''}</b>${d?`<small>${d}</small>`:''}</span></a>`};
-const groups=m=>get(m).map(([h,l,d],i)=>`<div class="g${m=='Products'&&i==1?' gr':''}"><h3>${h}</h3>${d?`<p>${d}</p>`:''}<div>${l.map(item).join('')}</div></div>`).join('')+(m=='Resources'?story:'');
+const groups=m=>get(m).map(([h,l,d],i)=>`<div class="g${/complian/.test(h)?' gr':''}"><h3>${h}</h3>${d?`<p>${d}</p>`:''}<div>${l.map(item).join('')}</div></div>`).join('')+(m=='Resources'?story:'');
 const show=m=>{open=m;const p=$('panel');p.hidden=!m;
  if(m){p.style.setProperty('--n',m=='Resources'?'var(--r)':3);p.innerHTML=`<div class="w"><div class="sheet">${groups(m)}</div></div>`}
  for(const b of $('nav').querySelectorAll('button'))b.setAttribute('aria-expanded',b.dataset.m==m)};
